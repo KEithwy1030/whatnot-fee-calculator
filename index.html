@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whatnot Fee Calculator — What You Keep After Commission &amp; Processing</title>
+<meta name="description" content="Free Whatnot seller fee calculator with the official US tiered commission table (effective September 21, 2026). Pick your category and tier, enter the sale price, and see commission, payment processing, and exactly what you keep.">
+<link rel="canonical" href="https://whatnot-fee-calculator-one.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Whatnot Fee Calculator — What You Keep After Fees">
+<meta property="og:description" content="Official US tiered commission rates by category and sales tier, plus 2.9% + $0.30 payment processing. See your payout before you list.">
+<meta property="og:url" content="https://whatnot-fee-calculator-one.vercel.app/">
+<meta property="og:image" content="https://whatnot-fee-calculator-one.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Whatnot Fee Calculator","url":"https://whatnot-fee-calculator-one.vercel.app/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculates Whatnot seller commission (US tiered rates by category) and payment processing fees, and shows the seller payout."}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-PLACEHOLDER');
+</script>
+<style>
+:root{--ink:#141414;--yellow:#FFD400;--red:#E03131;--paper:#FFFDF5;--line:#E7E0C8;--muted:#5C5747}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+a{color:inherit}
+.hero{background:var(--ink);color:#fff;padding:28px 20px 84px}
+.wrap{max-width:1080px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.04em;font-size:15px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block}
+h1{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(32px,5.4vw,54px);line-height:1.05;margin:26px 0 12px;max-width:760px}
+h1 .hl{background:var(--yellow);color:var(--ink);padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{max-width:680px;color:#EDE9DA;margin:0 0 10px;font-size:17px}
+.hero .meta{font-size:13px;color:#B9B29A}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);margin:-56px 20px 0;padding:26px;position:relative}
+@media(min-width:1120px){.card{margin-left:auto;margin-right:auto;max-width:1080px}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+label:first-child{margin-top:0}
+select,input[type=number]{width:100%;padding:12px 14px;border:1.5px solid var(--ink);border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+.hint{font-size:13px;color:var(--muted);margin-top:5px}
+.result{background:var(--yellow);border:2px solid var(--ink);border-radius:14px;padding:22px;height:fit-content}
+.result .lbl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.result .big{font-family:Archivo,sans-serif;font-weight:900;font-size:52px;line-height:1.05;font-variant-numeric:tabular-nums}
+.rows{margin-top:16px;border-top:2px dashed rgba(20,20,20,.35);padding-top:12px}
+.row{display:flex;justify-content:space-between;padding:5px 0;font-variant-numeric:tabular-nums;font-size:15px}
+.row b{font-weight:700}
+.note{font-size:13px;color:#4A4636;margin-top:12px}
+section{padding:44px 20px 0}
+h2{font-family:Archivo,sans-serif;font-weight:800;font-size:28px;margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right}
+th:first-child,td:first-child{text-align:left;font-weight:600}
+thead th{background:var(--ink);color:#fff;font-weight:700}
+.tablewrap{overflow-x:auto;border:2px solid var(--ink);border-radius:12px}
+.faq details{border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:14px 18px;margin:10px 0}
+.faq summary{font-weight:700;cursor:pointer}
+footer{margin-top:56px;border-top:2px solid var(--ink);padding:26px 20px 40px;font-size:14px;color:var(--muted)}
+footer .wrap{display:block}
+.more{margin:14px 0}
+.more a{font-weight:600}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4h13l11 11-13 13L4 17V4z" fill="#FFD400"/><circle cx="10" cy="10" r="3" fill="#141414"/></svg>
+      <span>WHATNOT&nbsp;FEE&nbsp;CALC</span><span class="dot" aria-hidden="true"></span>
+    </div>
+    <h1>Whatnot fee calculator: <span class="hl">what you actually keep</span> on every sale</h1>
+    <p>Whatnot's commission now depends on your category and your four-week sales tier. Pick both, enter the sale price, and see the commission, the payment processing fee, and your payout — before you go live.</p>
+    <p class="meta">US rates from Whatnot's official seller fees page · tiered structure effective September 21, 2026 · last checked December 12, 2026</p>
+  </div>
+</header>
+
+<main>
+<div class="card">
+  <div class="grid">
+    <div>
+      <label for="category">Category</label>
+      <select id="category">
+        <option value="sports" selected>Sports</option>
+        <option value="tcg">TCG (trading card games)</option>
+        <option value="fashion">Fashion</option>
+        <option value="collectibles">Other Collectibles</option>
+        <option value="coins">Coins</option>
+        <option value="other">Other</option>
+      </select>
+      <div class="hint">Live shows use the show's category; marketplace sales use the product's category.</div>
+
+      <label for="sales4w">Your total sales in the last four-week period ($)</label>
+      <input type="number" id="sales4w" min="0" step="any" placeholder="e.g. 8000 — leave blank to pick a tier yourself">
+      <div class="hint" id="tierHint">Total sales across all categories set your tier. The rate you unlocked applies to the next period.</div>
+
+      <label for="tier">Sales tier</label>
+      <select id="tier">
+        <option value="0" selected>Standard — $0 to $14,999</option>
+        <option value="1">Tier 1 — $15,000 to $34,999</option>
+        <option value="2">Tier 2 — $35,000 to $49,999</option>
+        <option value="3">Tier 3 — $50,000 to $99,999</option>
+        <option value="4">Tier 4 — $100,000 to $249,999</option>
+        <option value="5">Tier 5 — $250,000 to $499,999</option>
+        <option value="6">Tier 6 — $500,000+</option>
+      </select>
+
+      <label for="price">Sale price ($)</label>
+      <input type="number" id="price" min="0" step="any" value="50">
+
+      <label for="shipping">Shipping paid by the buyer ($)</label>
+      <input type="number" id="shipping" min="0" step="any" value="4.99">
+      <div class="hint">Commission ignores shipping. Payment processing does not — it's charged on what the buyer pays in total.</div>
+
+      <label for="tax">Sales tax paid by the buyer ($, optional)</label>
+      <input type="number" id="tax" min="0" step="any" value="0">
+
+      <label for="target">Reverse: I want to keep this much after fees ($)</label>
+      <input type="number" id="target" min="0" step="any" placeholder="e.g. 45">
+      <div class="hint" id="reverseHint">Enter a target and we'll work out the sale price you need, at your current category, tier, shipping and tax.</div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="lbl">You keep from the item price</div>
+      <div class="big" id="keep">$44.11</div>
+      <div class="rows">
+        <div class="row"><span>Commission (<span id="rateLbl">8.00%</span> of sale price)</span><b id="commission">−$4.00</b></div>
+        <div class="row"><span>Payment processing (2.9% + $0.30 on buyer total)</span><b id="processing">−$1.89</b></div>
+        <div class="row"><span>Total fees</span><b id="totalFees">$5.89</b></div>
+        <div class="row"><span>Fees as a share of the sale price</span><b id="feeShare">11.8%</b></div>
+        <div class="row"><span>Payout incl. buyer-paid shipping</span><b id="payout">$49.10</b></div>
+      </div>
+      <p class="note">Payout is before your shipping label cost. Commission is charged on the item price only; processing is charged on item + shipping + tax. Promotional rates (like new-seller 0%) aren't included.</p>
+    </div>
+  </div>
+</div>
+
+<section class="wrap">
+  <h2>Official US commission table</h2>
+  <p>Your four-week total sales unlock a tier; the tier sets your rate in each category. Rates below are Whatnot's published US table, checked December 12, 2026 against the <a href="https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees" rel="noopener">official Whatnot seller fees page</a>. Payment processing is separate: 2.9% + $0.30 per transaction in the US.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Category</th><th>Standard<br>$0–14,999</th><th>Tier 1<br>$15k–34,999</th><th>Tier 2<br>$35k–49,999</th><th>Tier 3<br>$50k–99,999</th><th>Tier 4<br>$100k–249,999</th><th>Tier 5<br>$250k–499,999</th><th>Tier 6<br>$500k+</th></tr></thead>
+    <tbody>
+      <tr><td>Sports</td><td>8.00%</td><td>7.75%</td><td>7.50%</td><td>7.25%</td><td>7.00%</td><td>6.75%</td><td>6.50%</td></tr>
+      <tr><td>TCG</td><td>8.00%</td><td>7.75%</td><td>7.50%</td><td>7.25%</td><td>7.00%</td><td>6.75%</td><td>6.50%</td></tr>
+      <tr><td>Fashion</td><td>8.00%</td><td>7.00%</td><td>6.50%</td><td>5.50%</td><td>5.00%</td><td>4.50%</td><td>4.50%</td></tr>
+      <tr><td>Other Collectibles</td><td>8.00%</td><td>7.25%</td><td>6.50%</td><td>6.00%</td><td>5.00%</td><td>5.00%</td><td>5.00%</td></tr>
+      <tr><td>Coins</td><td>4.00%</td><td>3.90%</td><td>3.80%</td><td>3.70%</td><td>3.60%</td><td>3.55%</td><td>3.50%</td></tr>
+      <tr><td>Other</td><td>8.00%</td><td>7.00%</td><td>6.50%</td><td>5.50%</td><td>4.00%</td><td>4.00%</td><td>4.00%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="hint">The headline "as low as 3%" rate is a custom rate for Whatnot's highest-volume sellers with a dedicated account manager — it isn't in the public table and can't be applied for. Premier Shop no longer includes a commission discount in tiered markets (since November 1, 2026).</p>
+</section>
+
+<section class="wrap">
+  <h2>How the fees stack on a real order</h2>
+  <p>Sell a $50 Sports card at the Standard tier with $4.99 buyer-paid shipping. Commission is 8% of the $50 item price: $4.00. Payment processing is 2.9% of the buyer's $54.99 total plus $0.30: $1.89. Total fees $5.89 — 11.8% of the sale price — and you keep $44.11 from the item, with the $4.99 shipping passed through toward your label.</p>
+  <p>Two things catch sellers out. First, processing is charged on shipping and tax too, so a high shipping charge quietly raises your fee. Second, your tier is locked for the whole four-week period: crossing a threshold mid-period lowers your rate next period, not right away, and every period starts from zero.</p>
+</section>
+
+<section class="wrap faq">
+  <h2>Questions sellers ask</h2>
+  <details><summary>What does Whatnot charge sellers in the US?</summary><p>Two fees. Commission: 3.50%–8.00% of the item price depending on category and your four-week sales tier (Standard tier is 8% in most categories, 4% for Coins). Payment processing: 2.9% + $0.30 on the buyer's total including shipping and tax.</p></details>
+  <details><summary>How is my tier decided?</summary><p>By your total completed sales across all categories in a four-week period. That total unlocks a tier, and the tier sets your commission rate per category for the next period. Periods reset every 28 days and start from zero.</p></details>
+  <details><summary>Is commission charged on shipping?</summary><p>No. Commission is on the item price only. But payment processing is charged on item + shipping + tax, so shipping still affects your total fee.</p></details>
+  <details><summary>How do I get the 3% rate?</summary><p>You can't apply for it. Whatnot says rates as low as 3% are custom terms for its highest-volume sellers. The lowest public rates are in the table above.</p></details>
+  <details><summary>Where do these numbers come from?</summary><p>Whatnot's official seller fees page (help.whatnot.com), US table, tiered structure effective September 21, 2026. Last checked December 12, 2026. Your exact rate for any order is in Seller Hub under the order's receipt and earnings details.</p></details>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Rates checked December 12, 2026 against <a href="https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees" rel="noopener">Whatnot's official seller fees page</a>. This is an independent calculator, not affiliated with Whatnot. Your Seller Hub receipt is the final word on any order.</div>
+    <div class="more">More free tools from the same maker: <a href="https://etsy-fee-calculator-two.vercel.app/">Etsy fee calculator</a> — what you keep after Etsy fees · <a href="https://concrete-calculator-eta.vercel.app/">Concrete calculator</a> — bags or truck for your slab</div>
+    <div><a href="/privacy.html">Privacy</a> · Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></div>
+  </div>
+</footer>
+
+<script>
+var RATES = {
+  sports:      [8.00,7.75,7.50,7.25,7.00,6.75,6.50],
+  tcg:         [8.00,7.75,7.50,7.25,7.00,6.75,6.50],
+  fashion:     [8.00,7.00,6.50,5.50,5.00,4.50,4.50],
+  collectibles:[8.00,7.25,6.50,6.00,5.00,5.00,5.00],
+  coins:       [4.00,3.90,3.80,3.70,3.60,3.55,3.50],
+  other:       [8.00,7.00,6.50,5.50,4.00,4.00,4.00]
+};
+var TIER_MIN = [0,15000,35000,50000,100000,250000,500000];
+var TIER_NAMES = ['Standard','Tier 1','Tier 2','Tier 3','Tier 4','Tier 5','Tier 6'];
+function $(id){return document.getElementById(id);}
+function money(n){return (n<0?'−$':'$')+Math.abs(n).toFixed(2);}
+function num(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v;}
+var fired=false;
+function calc(){
+  var cat=$('category').value, tier=parseInt($('tier').value,10);
+  var rate=RATES[cat][tier]/100;
+  var price=num('price'), ship=num('shipping'), tax=num('tax');
+  var commission=price*rate;
+  var processing=(price+ship+tax)*0.029+0.30;
+  if(price<=0 && ship<=0 && tax<=0){processing=0;}
+  var fees=commission+processing;
+  var keep=price-fees;
+  var payout=price+ship-fees;
+  $('rateLbl').textContent=RATES[cat][tier].toFixed(2)+'%';
+  $('keep').textContent=money(keep);
+  $('commission').textContent=money(-commission);
+  $('processing').textContent=money(-processing);
+  $('totalFees').textContent=money(fees);
+  $('feeShare').textContent=price>0?(fees/price*100).toFixed(1)+'%':'—';
+  $('payout').textContent=money(payout);
+  var target=parseFloat($('target').value);
+  if(!isNaN(target)&&target>0){
+    var denom=1-rate-0.029;
+    var need=(target+0.029*(ship+tax)+0.30)/denom;
+    need=Math.ceil(need*100)/100;
+    $('reverseHint').textContent='To keep '+money(target)+' after fees at this category and tier, price the item at '+money(need)+' (with '+money(ship)+' buyer-paid shipping).';
+  } else {
+    $('reverseHint').textContent='Enter a target and we\'ll work out the sale price you need, at your current category, tier, shipping and tax.';
+  }
+  if(!fired){fired=true;try{if(typeof gtag==='function'){gtag('event','calculate');}}catch(e){}}
+}
+function tierFromSales(){
+  var v=parseFloat($('sales4w').value);
+  if(isNaN(v)||v<0){$('tierHint').textContent='Total sales across all categories set your tier. The rate you unlocked applies to the next period.';return;}
+  var t=0;for(var i=0;i<TIER_MIN.length;i++){if(v>=TIER_MIN[i])t=i;}
+  $('tier').value=String(t);
+  $('tierHint').textContent=money(v)+' in four-week sales unlocks '+TIER_NAMES[t]+' for the next period.';
+  calc();
+}
+['category','tier','price','shipping','tax','target'].forEach(function(id){
+  $(id).addEventListener('input',calc);$(id).addEventListener('change',calc);
+});
+$('sales4w').addEventListener('input',tierFromSales);
+document.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('a'):null;
+  if(a&&a.hostname&&a.hostname!==location.hostname){
+    try{if(typeof gtag==='function'){gtag('event','outbound_click',{link_url:a.href});}}catch(err){}
+  }
+});
+calc();
+</script>
+</body>
+</html>
