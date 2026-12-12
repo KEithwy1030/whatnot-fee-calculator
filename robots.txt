@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://whatnot-fee-calculator-one.vercel.app/sitemap.xml
