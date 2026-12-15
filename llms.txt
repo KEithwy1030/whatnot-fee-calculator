@@ -7,5 +7,7 @@ Base URL: https://whatnot-fee-calculator-one.vercel.app
 ## Tools
 - [Whatnot fee calculator](https://whatnot-fee-calculator-one.vercel.app/): commission by category and tier, processing fee, payout, and reverse pricing
 
+- [Whatnot fees on a $50 sale](https://whatnot-fee-calculator-one.vercel.app/whatnot-fees-on-50-sale.html): fees and payout by sale price ($5-$1,000) at the Standard tier, 8% most categories and 4% Coins, assuming $4.99 buyer-paid shipping
+
 ## Reference
 - [Privacy](https://whatnot-fee-calculator-one.vercel.app/privacy.html): what the site collects
