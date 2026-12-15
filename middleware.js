@@ -6,7 +6,7 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const SITE = 'whatnot-fee-calculator-one.vercel.app';
 
 export const config = {
-  matcher: ['/', '/index.html', '/llms.txt', '/robots.txt', '/sitemap.xml'],
+  matcher: ['/', '/index.html', '/llms.txt', '/robots.txt', '/sitemap.xml', '/whatnot-fees-on-50-sale.html'],
 };
 
 export default function middleware(request, event) {
