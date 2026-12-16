@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://whatnot-fee-calculator-one.vercel.app/sitemap.xml
+Sitemap: https://whatnot-fee-calculator-fawn.vercel.app/sitemap.xml

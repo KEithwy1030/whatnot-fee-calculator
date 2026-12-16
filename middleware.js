@@ -3,7 +3,7 @@
 // middleware only records one row per matched path, asynchronously.
 const SUPABASE_URL = 'https://hrqlyfsvhjvggnwksbbs.supabase.co/rest/v1/site_requests';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4';
-const SITE = 'whatnot-fee-calculator-one.vercel.app';
+const SITE = 'whatnot-fee-calculator-fawn.vercel.app';
 
 export const config = {
   matcher: ['/', '/index.html', '/llms.txt', '/robots.txt', '/sitemap.xml', '/whatnot-fees-on-50-sale.html'],
