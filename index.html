@@ -18,10 +18,10 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Whatnot Fee Calculator","url":"https://whatnot-fee-calculator-fawn.vercel.app/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculates Whatnot seller commission (US tiered rates by category) and payment processing fees, and shows the seller payout."}
 </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Whatnot charge sellers in the US?","acceptedAnswer":{"@type":"Answer","text":"Two fees. Commission: 3.50%-8.00% of the item price depending on category and your four-week sales tier (Standard tier is 8% in most categories, 4% for Coins). Payment processing: 2.9% + $0.30 on the buyer's total including shipping and tax."}},{"@type":"Question","name":"How is my Whatnot tier decided?","acceptedAnswer":{"@type":"Answer","text":"By your total completed sales across all categories in a four-week period. That total unlocks a tier, and the tier sets your commission rate per category for the next period. Periods reset every 28 days and start from zero."}},{"@type":"Question","name":"Is Whatnot commission charged on shipping?","acceptedAnswer":{"@type":"Answer","text":"No. Commission is on the item price only. But payment processing is charged on item + shipping + tax, so shipping still affects your total fee."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- Google tag (gtag.js) -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8NX2ETDVLX"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -30,231 +30,295 @@ gtag('js', new Date());
 gtag('config', 'G-8NX2ETDVLX');
 </script>
 <style>
-:root{--ink:#141414;--yellow:#FFD400;--red:#E03131;--paper:#FFFDF5;--line:#E7E0C8;--muted:#5C5747}
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
-a{color:inherit}
-.hero{background:var(--ink);color:#fff;padding:28px 20px 84px}
-.wrap{max-width:1080px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:12px;font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.04em;font-size:15px}
-.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block}
-h1{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(32px,5.4vw,54px);line-height:1.05;margin:26px 0 12px;max-width:760px}
-h1 .hl{background:var(--yellow);color:var(--ink);padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.hero p{max-width:680px;color:#EDE9DA;margin:0 0 10px;font-size:17px}
-.hero .meta{font-size:13px;color:#B9B29A}
-.card{background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);margin:-56px 20px 0;padding:26px;position:relative}
-@media(min-width:1120px){.card{margin-left:auto;margin-right:auto;max-width:1080px}}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
-label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
-label:first-child{margin-top:0}
-select,input[type=number]{width:100%;padding:12px 14px;border:1.5px solid var(--ink);border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
-.hint{font-size:13px;color:var(--muted);margin-top:5px}
-.result{background:var(--yellow);border:2px solid var(--ink);border-radius:14px;padding:22px;height:fit-content}
-.result .lbl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.result .big{font-family:Archivo,sans-serif;font-weight:900;font-size:52px;line-height:1.05;font-variant-numeric:tabular-nums}
-.rows{margin-top:16px;border-top:2px dashed rgba(20,20,20,.35);padding-top:12px}
-.row{display:flex;justify-content:space-between;padding:5px 0;font-variant-numeric:tabular-nums;font-size:15px}
-.row b{font-weight:700}
-.note{font-size:13px;color:#4A4636;margin-top:12px}
-section{padding:44px 20px 0}
-h2{font-family:Archivo,sans-serif;font-weight:800;font-size:28px;margin:0 0 14px}
-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;background:#fff}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:right}
-th:first-child,td:first-child{text-align:left;font-weight:600}
-thead th{background:var(--ink);color:#fff;font-weight:700}
-.tablewrap{overflow-x:auto;border:2px solid var(--ink);border-radius:12px}
-.faq details{border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:14px 18px;margin:10px 0}
-.faq summary{font-weight:700;cursor:pointer}
-footer{margin-top:56px;border-top:2px solid var(--ink);padding:26px 20px 40px;font-size:14px;color:var(--muted)}
-footer .wrap{display:block}
-.more{margin:14px 0}
-.more a{font-weight:600}
+:root{--bg:#150a24;--panel:#1f1038;--panel2:#281647;--ink:#f6f1ff;--muted:#b9a8d9;--pink:#ff2e88;--cyan:#22e6ee;--line:#3d2566}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;line-height:1.55;
+background-image:radial-gradient(900px 420px at 85% -80px,rgba(255,46,136,.28),transparent 60%),radial-gradient(800px 400px at 0% 0%,rgba(34,230,238,.16),transparent 55%)}
+a{color:var(--cyan)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header{padding:18px 0 0}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:Anton,sans-serif;letter-spacing:.06em;font-size:19px;color:var(--ink);text-decoration:none}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.brand .gavel{background:var(--pink);color:#fff;border-radius:7px;padding:3px 9px;font-size:15px}
+nav{display:flex;gap:16px;font-size:14.5px;font-weight:700}
+nav a{color:var(--muted);text-decoration:none}
+main{padding:26px 0 120px}
+h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(38px,6.4vw,68px);line-height:1.02;letter-spacing:.01em;margin:8px 0 12px}
+h1 .p{color:var(--pink)}h1 .c{color:var(--cyan)}
+.answer{font-size:18.5px;max-width:840px;margin:0}
+.answer b{color:var(--cyan)}
+.meta{color:var(--muted);font-size:13.5px;margin:10px 0 0}
+.stage{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.lane{padding:20px 26px;border-bottom:1px solid var(--line)}
+.lane:last-child{border-bottom:0}
+.lane h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:23px;margin:0}
+.lane .hint{color:var(--muted);font-size:14px;margin:3px 0 0}
+.keep-lane{display:grid;grid-template-columns:1fr auto;gap:10px 30px;align-items:center;background:rgba(0,0,0,.28)}
+.keep-lbl{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.keep{font-family:Anton,sans-serif;font-size:clamp(56px,9vw,88px);line-height:1;color:var(--cyan);text-shadow:0 0 26px rgba(34,230,238,.45);font-variant-numeric:tabular-nums}
+.keep-sub{color:var(--muted);font-size:14.5px}
+.lines{font-variant-numeric:tabular-nums;font-size:16px;min-width:300px}
+.lines div{display:flex;justify-content:space-between;gap:22px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.lines div:last-child{border-bottom:0}
+.lines .fee{color:var(--pink);font-weight:800}
+.lines .tot{font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.chip{border:2px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);border-radius:99px;padding:10px 17px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.chip small{color:var(--muted);font-weight:600}
+.chip[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 0 18px rgba(255,46,136,.5)}
+.chip[aria-pressed="true"] small{color:#ffd3e6}
+.chips.tiers .chip{padding:8px 13px;font-size:13.5px}
+.chips.tiers .chip[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#062a2e;box-shadow:0 0 18px rgba(34,230,238,.45)}
+.chips.tiers .chip[aria-pressed="true"] small{color:#0b4a50}
+.inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
+label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input{width:100%;padding:12px 13px;border:2px solid var(--line);border-radius:11px;font:inherit;font-size:18px;font-weight:700;background:rgba(0,0,0,.35);color:var(--ink);font-variant-numeric:tabular-nums}
+input:focus{outline:3px solid rgba(34,230,238,.35);border-color:var(--cyan)}
+input::placeholder{color:#7d6aa8;font-weight:500;font-size:15px}
+.stairs{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;margin-top:18px;height:168px}
+.step{position:relative;border:0;cursor:pointer;font:inherit;color:var(--ink);border-radius:9px 9px 0 0;background:linear-gradient(180deg,#4a2b7d,#33205c);min-height:44px;padding:0}
+.step span{position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-weight:800;font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.step em{position:absolute;bottom:8px;left:0;right:0;font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);text-align:center;padding:0 2px}
+.step.sel{background:linear-gradient(180deg,var(--pink),#b3125c);box-shadow:0 0 22px rgba(255,46,136,.55)}
+.step.sel em{color:#ffd3e6}
+.step.sel span{color:var(--pink);font-size:17px}
+.trackline{height:3px;background:repeating-linear-gradient(90deg,var(--cyan) 0 14px,transparent 14px 24px);opacity:.55;border-radius:3px}
+.compare{margin-top:16px;display:grid;gap:9px}
+.cmp{display:grid;grid-template-columns:170px 1fr 74px;gap:14px;align-items:center;font-size:15px}
+.cmp .nm{font-weight:700;text-align:right}
+.cmp .bar{height:20px;background:rgba(0,0,0,.35);border-radius:6px;overflow:hidden}
+.cmp .bar i{display:block;height:100%;background:#5b3d94;border-radius:6px;transition:width .25s}
+.cmp.sel .bar i{background:linear-gradient(90deg,var(--cyan),var(--pink))}
+.cmp .rt{font-variant-numeric:tabular-nums;font-weight:800}
+.cmp.sel .nm{color:var(--cyan)}
+.share{width:100%;padding:15px;border:0;border-radius:12px;background:var(--pink);color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 8px 26px rgba(255,46,136,.4)}
+section{margin-top:46px}
+section h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:30px;margin:0 0 10px}
+section p{max-width:860px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14.5px;background:var(--panel)}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;font-weight:700}
+thead th{background:#0d0618;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+td.selcell{background:rgba(255,46,136,.28);color:#fff;font-weight:800}
+tr.selrow td:first-child{color:var(--cyan)}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px 18px;margin:10px 0}
+.faq summary{font-weight:800;cursor:pointer;font-size:16.5px}
+footer{border-top:1px solid var(--line);padding:26px 0 110px;color:var(--muted);font-size:13.5px}
+footer .labs{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+footer .labs a{border:1.5px solid var(--line);border-radius:99px;padding:5px 11px;text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:700}
+.sticky{display:none}
+@media(max-width:820px){
+ h1{font-size:34px}.answer{font-size:15.5px}.ans-tail{display:none}.keep{font-size:52px}.lane{padding:16px 18px}.meta{font-size:12px}main{padding-top:14px}
+ .inputs{grid-template-columns:1fr 1fr}
+ .keep-lane{grid-template-columns:1fr}.lines{min-width:0}
+ .cmp{grid-template-columns:104px 1fr 62px;font-size:13.5px}
+ .lane{padding:18px}
+ nav a:not(:first-child){display:none}
+ .sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;background:#0d0618;border:1.5px solid var(--pink);color:#fff;border-radius:15px;padding:10px 16px;align-items:center;justify-content:space-between;box-shadow:0 12px 32px rgba(0,0,0,.6)}
+ .sticky small{display:block;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.1em}
+ .sticky b{font-family:Anton,sans-serif;font-weight:400;font-size:27px;color:var(--cyan);font-variant-numeric:tabular-nums}
+ .sticky button{background:var(--pink);color:#fff;border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:800;cursor:pointer}
+}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <div class="brand">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4h13l11 11-13 13L4 17V4z" fill="#FFD400"/><circle cx="10" cy="10" r="3" fill="#141414"/></svg>
-      <span>WHATNOT&nbsp;FEE&nbsp;CALC</span><span class="dot" aria-hidden="true"></span>
-    </div>
-    <h1>Whatnot fee calculator: <span class="hl">what you actually keep</span> on every sale</h1>
-    <p>Whatnot's commission now depends on your category and your four-week sales tier. Pick both, enter the sale price, and see the commission, the payment processing fee, and your payout — before you go live.</p>
-    <p class="meta">US rates from Whatnot's official seller fees page · tiered structure effective September 21, 2026 · last checked December 12, 2026</p>
-  </div>
-</header>
+<header class="wrap"><div class="nav">
+<a class="brand" href="/"><span class="gavel">SOLD</span>WHATNOT FEE CALC<span class="dot" aria-hidden="true"></span></a>
+<nav><a href="/">Calculator</a><a href="/whatnot-fees-on-50-sale">Fees on a $50 sale</a><a href="/privacy.html">Privacy</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Whatnot fee calculator: <span class="c">what you keep</span> when the <span class="p">hammer falls</span></h1>
+<p class="answer">Sell a <b>$50 Sports card</b> at the Standard tier with $4.99 buyer-paid shipping: commission is $4.00, payment processing $1.89, and <b>you keep $44.11</b> from the item price. <span class="ans-tail">Your category and four-week sales tier set the rate — run your own numbers before you go live.</span></p>
+<p class="meta">US rates from <a href="https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees" rel="noopener">Whatnot's official seller fees page</a> · tiered structure effective September 21, 2026 · last checked December 12, 2026</p>
 
-<main>
-<div class="card">
-  <div class="grid">
-    <div>
-      <label for="category">Category</label>
-      <select id="category">
-        <option value="sports" selected>Sports</option>
-        <option value="tcg">TCG (trading card games)</option>
-        <option value="fashion">Fashion</option>
-        <option value="collectibles">Other Collectibles</option>
-        <option value="coins">Coins</option>
-        <option value="other">Other</option>
-      </select>
-      <div class="hint">Live shows use the show's category; marketplace sales use the product's category.</div>
-
-      <label for="sales4w">Your total sales in the last four-week period ($)</label>
-      <input type="number" id="sales4w" min="0" step="any" placeholder="e.g. 8000 — leave blank to pick a tier yourself">
-      <div class="hint" id="tierHint">Total sales across all categories set your tier. The rate you unlocked applies to the next period.</div>
-
-      <label for="tier">Sales tier</label>
-      <select id="tier">
-        <option value="0" selected>Standard — $0 to $14,999</option>
-        <option value="1">Tier 1 — $15,000 to $34,999</option>
-        <option value="2">Tier 2 — $35,000 to $49,999</option>
-        <option value="3">Tier 3 — $50,000 to $99,999</option>
-        <option value="4">Tier 4 — $100,000 to $249,999</option>
-        <option value="5">Tier 5 — $250,000 to $499,999</option>
-        <option value="6">Tier 6 — $500,000+</option>
-      </select>
-
-      <label for="price">Sale price ($)</label>
-      <input type="number" id="price" min="0" step="any" value="50">
-
-      <label for="shipping">Shipping paid by the buyer ($)</label>
-      <input type="number" id="shipping" min="0" step="any" value="4.99">
-      <div class="hint">Commission ignores shipping. Payment processing does not — it's charged on what the buyer pays in total.</div>
-
-      <label for="tax">Sales tax paid by the buyer ($, optional)</label>
-      <input type="number" id="tax" min="0" step="any" value="0">
-
-      <label for="target">Reverse: I want to keep this much after fees ($)</label>
-      <input type="number" id="target" min="0" step="any" placeholder="e.g. 45">
-      <div class="hint" id="reverseHint">Enter a target and we'll work out the sale price you need, at your current category, tier, shipping and tax.</div>
-    </div>
-
-    <div class="result" aria-live="polite">
-      <div class="lbl">You keep from the item price</div>
-      <div class="big" id="keep">$44.11</div>
-      <div class="rows">
-        <div class="row"><span>Commission (<span id="rateLbl">8.00%</span> of sale price)</span><b id="commission">−$4.00</b></div>
-        <div class="row"><span>Payment processing (2.9% + $0.30 on buyer total)</span><b id="processing">−$1.89</b></div>
-        <div class="row"><span>Total fees</span><b id="totalFees">$5.89</b></div>
-        <div class="row"><span>Fees as a share of the sale price</span><b id="feeShare">11.8%</b></div>
-        <div class="row"><span>Payout incl. buyer-paid shipping</span><b id="payout">$49.10</b></div>
-      </div>
-      <p class="note">Payout is before your shipping label cost. Commission is charged on the item price only; processing is charged on item + shipping + tax. Promotional rates (like new-seller 0%) aren't included.</p>
-    </div>
-  </div>
+<div class="stage" aria-label="Fee calculator">
+<div class="lane">
+<h2>1 · Category &amp; price — start here</h2>
+<p class="hint">Live shows use the show's category; marketplace sales use the product's category.</p>
+<div class="chips" id="cats" role="group" aria-label="Category"></div>
+<div class="inputs" style="grid-template-columns:repeat(3,1fr)">
+<div><label for="price">Sale price ($)</label><input id="price" type="number" min="0" step="any" value="50" inputmode="decimal"></div>
+<div><label for="shipping">Shipping buyer pays ($)</label><input id="shipping" type="number" min="0" step="any" value="4.99" inputmode="decimal"></div>
+<div><label for="tax">Sales tax buyer pays ($)</label><input id="tax" type="number" min="0" step="any" value="0" inputmode="decimal"></div>
+</div>
+<p class="hint">Commission ignores shipping. Payment processing does not — it is charged on everything the buyer pays.</p>
 </div>
 
-<section class="wrap">
-  <h2>Official US commission table</h2>
-  <p>Your four-week total sales unlock a tier; the tier sets your rate in each category. Rates below are Whatnot's published US table, checked December 12, 2026 against the <a href="https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees" rel="noopener">official Whatnot seller fees page</a>. Payment processing is separate: 2.9% + $0.30 per transaction in the US.</p>
-  <div class="tablewrap">
-  <table>
-    <thead><tr><th>Category</th><th>Standard<br>$0–14,999</th><th>Tier 1<br>$15k–34,999</th><th>Tier 2<br>$35k–49,999</th><th>Tier 3<br>$50k–99,999</th><th>Tier 4<br>$100k–249,999</th><th>Tier 5<br>$250k–499,999</th><th>Tier 6<br>$500k+</th></tr></thead>
-    <tbody>
-      <tr><td>Sports</td><td>8.00%</td><td>7.75%</td><td>7.50%</td><td>7.25%</td><td>7.00%</td><td>6.75%</td><td>6.50%</td></tr>
-      <tr><td>TCG</td><td>8.00%</td><td>7.75%</td><td>7.50%</td><td>7.25%</td><td>7.00%</td><td>6.75%</td><td>6.50%</td></tr>
-      <tr><td>Fashion</td><td>8.00%</td><td>7.00%</td><td>6.50%</td><td>5.50%</td><td>5.00%</td><td>4.50%</td><td>4.50%</td></tr>
-      <tr><td>Other Collectibles</td><td>8.00%</td><td>7.25%</td><td>6.50%</td><td>6.00%</td><td>5.00%</td><td>5.00%</td><td>5.00%</td></tr>
-      <tr><td>Coins</td><td>4.00%</td><td>3.90%</td><td>3.80%</td><td>3.70%</td><td>3.60%</td><td>3.55%</td><td>3.50%</td></tr>
-      <tr><td>Other</td><td>8.00%</td><td>7.00%</td><td>6.50%</td><td>5.50%</td><td>4.00%</td><td>4.00%</td><td>4.00%</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <p class="hint">The headline "as low as 3%" rate is a custom rate for Whatnot's highest-volume sellers with a dedicated account manager — it isn't in the public table and can't be applied for. Premier Shop no longer includes a commission discount in tiered markets (since November 1, 2026).</p>
+<div class="lane keep-lane">
+<div><div class="keep-lbl">You keep from the item price</div><div class="keep" id="keep">$44.11</div><div class="keep-sub" id="keep-sub">Payout incl. buyer-paid shipping: $49.10, before your shipping label cost.</div></div>
+<div class="lines">
+<div><span id="commission-lbl">Commission 8.00%</span><span class="fee" id="commission">−$4.00</span></div>
+<div><span>Processing 2.9% + $0.30</span><span class="fee" id="processing">−$1.89</span></div>
+<div><span>Total fees</span><span id="totalFees">$5.89</span></div>
+<div class="tot"><span>Fees as share of price</span><span id="feeShare">11.8%</span></div>
+</div>
+</div>
+
+<div class="lane">
+<h2>2 · Your sales tier</h2>
+<p class="hint" id="tierHint">Total sales across all categories in a four-week period set your tier for the next period.</p>
+<div class="chips tiers" id="tiers" role="group" aria-label="Sales tier"></div>
+<div class="inputs" style="grid-template-columns:1fr 1fr">
+<div><label for="sales4w">…or enter last period's total sales ($)</label><input id="sales4w" type="number" min="0" step="any" placeholder="e.g. 8000" inputmode="decimal"></div>
+<div><label for="target">Reverse: I want to keep ($)</label><input id="target" type="number" min="0" step="any" placeholder="e.g. 45" inputmode="decimal"></div>
+</div>
+<p class="hint" id="reverseHint">Enter a target above and we will work out the sale price you need at this category and tier.</p>
+</div>
+
+<div class="lane">
+<h2 id="stairs-title">Seven tiers, one staircase</h2>
+<p class="hint" id="stairs-cap">Sports commission by tier. The pink step is yours — tap any step to preview that tier.</p>
+<div class="stairs" id="stairs"></div>
+<div class="trackline" aria-hidden="true"></div>
+</div>
+
+<div class="lane">
+<h2 id="compare-title">Every category at your tier</h2>
+<p class="hint">Same tier, different shelves. Coins run cheapest; most categories start at 8%.</p>
+<div class="compare" id="compare"></div>
+</div>
+
+<div class="lane">
+<button class="share" id="share" type="button">Copy a link to this exact result</button>
+</div>
+</div>
+
+<section>
+<h2>Official US commission table</h2>
+<p>Your four-week total sales unlock a tier; the tier sets your rate in each category for the next period. Below is Whatnot's published US table, checked December 12, 2026 against the <a href="https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees" rel="noopener">official Whatnot seller fees page</a>. Payment processing is separate: 2.9% + $0.30 per transaction. The headline “as low as 3%” is a custom rate for the highest-volume sellers — it is not in this table and cannot be applied for.</p>
+<div class="tablewrap"><table id="ratetable">
+<thead><tr><th>Category</th><th>Standard<br>$0–14,999</th><th>Tier 1<br>$15k–34,999</th><th>Tier 2<br>$35k–49,999</th><th>Tier 3<br>$50k–99,999</th><th>Tier 4<br>$100k–249,999</th><th>Tier 5<br>$250k–499,999</th><th>Tier 6<br>$500k+</th></tr></thead>
+<tbody></tbody></table></div>
 </section>
 
-<section class="wrap">
-  <h2>How the fees stack on a real order</h2>
-  <p>Sell a $50 Sports card at the Standard tier with $4.99 buyer-paid shipping. Commission is 8% of the $50 item price: $4.00. Payment processing is 2.9% of the buyer's $54.99 total plus $0.30: $1.89. Total fees $5.89 — 11.8% of the sale price — and you keep $44.11 from the item, with the $4.99 shipping passed through toward your label.</p>
-  <p>Two things catch sellers out. First, processing is charged on shipping and tax too, so a high shipping charge quietly raises your fee. Second, your tier is locked for the whole four-week period: crossing a threshold mid-period lowers your rate next period, not right away, and every period starts from zero.</p>
+<section>
+<h2>How the fees stack</h2>
+<p>Two things catch sellers out. First, processing is charged on shipping and tax too, so a high shipping charge quietly raises your fee even though commission never touches shipping. Second, your tier is locked for the whole four-week period: crossing a threshold mid-period lowers your rate next period, not right away, and every period starts from zero. Premier Shop no longer includes a commission discount in tiered markets (since November 1, 2026), and promotional rates like new-seller 0% are not included here. Worked example: <a href="/whatnot-fees-on-50-sale">Whatnot fees on a $50 sale</a>.</p>
 </section>
 
-<section class="wrap">
-  <h2>Fees at common sale prices</h2>
-  <p>Want the numbers without touching the calculator? <a href="/whatnot-fees-on-50-sale.html">Whatnot fees on a $50 sale</a> breaks down a $50 order ($5.89 in fees at the Standard tier, $44.11 kept) and tables fees and payout for every price from $5 to $1,000, including Coins at 4%.</p>
-</section>
-
-<section class="wrap faq">
-  <h2>Questions sellers ask</h2>
-  <details><summary>What does Whatnot charge sellers in the US?</summary><p>Two fees. Commission: 3.50%–8.00% of the item price depending on category and your four-week sales tier (Standard tier is 8% in most categories, 4% for Coins). Payment processing: 2.9% + $0.30 on the buyer's total including shipping and tax.</p></details>
-  <details><summary>How is my tier decided?</summary><p>By your total completed sales across all categories in a four-week period. That total unlocks a tier, and the tier sets your commission rate per category for the next period. Periods reset every 28 days and start from zero.</p></details>
-  <details><summary>Is commission charged on shipping?</summary><p>No. Commission is on the item price only. But payment processing is charged on item + shipping + tax, so shipping still affects your total fee.</p></details>
-  <details><summary>How do I get the 3% rate?</summary><p>You can't apply for it. Whatnot says rates as low as 3% are custom terms for its highest-volume sellers. The lowest public rates are in the table above.</p></details>
-  <details><summary>Where do these numbers come from?</summary><p>Whatnot's official seller fees page (help.whatnot.com), US table, tiered structure effective September 21, 2026. Last checked December 12, 2026. Your exact rate for any order is in Seller Hub under the order's receipt and earnings details.</p></details>
+<section class="faq">
+<h2>Questions sellers ask</h2>
+<details open><summary>What does Whatnot charge sellers in the US?</summary><p>Two fees. Commission: 3.50%–8.00% of the item price depending on category and your four-week sales tier (Standard tier is 8% in most categories, 4% for Coins). Payment processing: 2.9% + $0.30 on the buyer's total including shipping and tax.</p></details>
+<details><summary>How is my tier decided?</summary><p>By your total completed sales across all categories in a four-week period. That total unlocks a tier, and the tier sets your commission rate per category for the next period. Periods reset every 28 days and start from zero.</p></details>
+<details><summary>Is commission charged on shipping?</summary><p>No. Commission is on the item price only. But payment processing is charged on item + shipping + tax, so shipping still affects your total fee.</p></details>
+<details><summary>Where do these numbers come from?</summary><p>Whatnot's official seller fees page (help.whatnot.com), US table, tiered structure effective September 21, 2026, last checked December 12, 2026. Your Seller Hub receipt is the final word on any order.</p></details>
 </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div>Rates checked December 12, 2026 against <a href="https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees" rel="noopener">Whatnot's official seller fees page</a>. This is an independent calculator, not affiliated with Whatnot. Your Seller Hub receipt is the final word on any order.</div>
-    <div class="more">More free tools from the same maker: <a href="https://concrete-calculator-henna.vercel.app/">Concrete Calculator</a> &mdash; work out how much concrete, how many bags, and what it costs &middot; <a href="https://etsy-fee-calculator-six.vercel.app/">Etsy Fee Calculator</a> &mdash; work out Etsy fees and profit per order &middot; <a href="https://llms-txt-generator-three-gamma.vercel.app/">llms.txt Generator</a> &mdash; build an llms.txt file for your website &middot; <a href="https://gravel-calculator-six.vercel.app/">Gravel Calculator</a> &mdash; how many tons, yards and bags of gravel you need &middot; <a href="https://youtube-monetization-checker-rust.vercel.app/">YouTube Monetization Checker</a> &mdash; check if your channel is eligible for monetization &middot; <a href="https://stripe-fee-calculator-six.vercel.app/">Stripe Fee Calculator</a> &mdash; what Stripe takes and what you keep per transaction &middot; <a href="https://ebay-fee-calculator-xi.vercel.app/">eBay Fee Calculator</a> &mdash; work out eBay final value fees and what you keep per sale &middot; <a href="https://generator-size-calculator-sigma.vercel.app/">Generator Size Calculator</a> &mdash; size a home generator for your appliances and backup loads &middot; <a href="https://hyrox-training-plan-sepia.vercel.app/">HYROX Training Plan</a> &mdash; build a training plan for the HYROX stations and running &middot; <a href="https://soccer-coaching-license-two.vercel.app/">Soccer Coaching License</a> · <a href="https://eu-epr-cost-calculator-azure.vercel.app/">EU EPR Cost Calculator</a> &middot; <a href="https://tiktok-shop-fee-calculator.pages.dev/">TikTok Shop Fee Calculator</a> &mdash; US soccer coaching license levels, costs and how to get certified.</div>
-    <div><a href="/privacy.html">Privacy</a> · Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></div>
-  </div>
-<p><a href="https://auditlab.site/">GeoSeen AI Visibility Audit</a> — check whether ChatGPT and Perplexity mention your brand.</p></footer>
-
+<footer><div class="wrap">
+<p>Rates checked December 12, 2026 against <a href="https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees" rel="noopener">Whatnot's official seller fees page</a>. Independent calculator, not affiliated with Whatnot. <a href="/privacy.html">Privacy</a> · Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></p>
+<p>More free seller tools from the same lab:</p>
+<div class="labs"><a href="https://tiktok-shop-fee-calculator.pages.dev/">TikTok Shop fees</a><a href="https://ebay-fee-calculator-xi.vercel.app/">eBay fees</a><a href="https://etsy-fee-calculator-six.vercel.app/">Etsy fees</a><a href="https://stripe-fee-calculator-six.vercel.app/">Stripe fees</a><a href="https://gravel-calculator-six.vercel.app/">Gravel calculator</a><a href="https://eu-epr-cost-calculator-azure.vercel.app/">EU EPR costs</a></div>
+<p><a href="https://auditlab.site/">GeoSeen AI Visibility Audit</a> — check whether ChatGPT and Perplexity mention your brand.</p>
+</div></footer>
+<div class="sticky"><div><small>YOU KEEP</small><b id="sticky-keep">$44.11</b></div><button type="button" id="share2">Share result</button></div>
 <script>
-var RATES = {
-  sports:      [8.00,7.75,7.50,7.25,7.00,6.75,6.50],
-  tcg:         [8.00,7.75,7.50,7.25,7.00,6.75,6.50],
-  fashion:     [8.00,7.00,6.50,5.50,5.00,4.50,4.50],
-  collectibles:[8.00,7.25,6.50,6.00,5.00,5.00,5.00],
-  coins:       [4.00,3.90,3.80,3.70,3.60,3.55,3.50],
-  other:       [8.00,7.00,6.50,5.50,4.00,4.00,4.00]
-};
-var TIER_MIN = [0,15000,35000,50000,100000,250000,500000];
-var TIER_NAMES = ['Standard','Tier 1','Tier 2','Tier 3','Tier 4','Tier 5','Tier 6'];
+(function(){
+var CATS=[
+ {id:"sports",name:"Sports",rates:[8.00,7.75,7.50,7.25,7.00,6.75,6.50]},
+ {id:"tcg",name:"TCG",rates:[8.00,7.75,7.50,7.25,7.00,6.75,6.50]},
+ {id:"fashion",name:"Fashion",rates:[8.00,7.00,6.50,5.50,5.00,4.50,4.50]},
+ {id:"collectibles",name:"Other Collectibles",rates:[8.00,7.25,6.50,6.00,5.00,5.00,5.00]},
+ {id:"coins",name:"Coins",rates:[4.00,3.90,3.80,3.70,3.60,3.55,3.50]},
+ {id:"other",name:"Other",rates:[8.00,7.00,6.50,5.50,4.00,4.00,4.00]}
+];
+var TIER_MIN=[0,15000,35000,50000,100000,250000,500000];
+var TIER_NAMES=["Standard","Tier 1","Tier 2","Tier 3","Tier 4","Tier 5","Tier 6"];
+var TIER_RANGE=["$0–14,999","$15k–34,999","$35k–49,999","$50k–99,999","$100k–249,999","$250k–499,999","$500k+"];
+var cat=0,tier=0;
 function $(id){return document.getElementById(id);}
-function money(n){return (n<0?'−$':'$')+Math.abs(n).toFixed(2);}
 function num(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v;}
-var fired=false;
-function calc(){
-  var cat=$('category').value, tier=parseInt($('tier').value,10);
-  var rate=RATES[cat][tier]/100;
-  var price=num('price'), ship=num('shipping'), tax=num('tax');
-  var commission=price*rate;
-  var processing=(price+ship+tax)*0.029+0.30;
-  if(price<=0 && ship<=0 && tax<=0){processing=0;}
-  var fees=commission+processing;
-  var keep=price-fees;
-  var payout=price+ship-fees;
-  $('rateLbl').textContent=RATES[cat][tier].toFixed(2)+'%';
-  $('keep').textContent=money(keep);
-  $('commission').textContent=money(-commission);
-  $('processing').textContent=money(-processing);
-  $('totalFees').textContent=money(fees);
-  $('feeShare').textContent=price>0?(fees/price*100).toFixed(1)+'%':'—';
-  $('payout').textContent=money(payout);
-  var target=parseFloat($('target').value);
-  if(!isNaN(target)&&target>0){
-    var denom=1-rate-0.029;
-    var need=(target+0.029*(ship+tax)+0.30)/denom;
-    need=Math.ceil(need*100)/100;
-    $('reverseHint').textContent='To keep '+money(target)+' after fees at this category and tier, price the item at '+money(need)+' (with '+money(ship)+' buyer-paid shipping).';
-  } else {
-    $('reverseHint').textContent='Enter a target and we\'ll work out the sale price you need, at your current category, tier, shipping and tax.';
-  }
-  if(!fired){fired=true;try{if(typeof gtag==='function'){gtag('event','calculate');}}catch(e){}}
-}
-function tierFromSales(){
-  var v=parseFloat($('sales4w').value);
-  if(isNaN(v)||v<0){$('tierHint').textContent='Total sales across all categories set your tier. The rate you unlocked applies to the next period.';return;}
-  var t=0;for(var i=0;i<TIER_MIN.length;i++){if(v>=TIER_MIN[i])t=i;}
-  $('tier').value=String(t);
-  $('tierHint').textContent=money(v)+' in four-week sales unlocks '+TIER_NAMES[t]+' for the next period.';
-  calc();
-}
-['category','tier','price','shipping','tax','target'].forEach(function(id){
-  $(id).addEventListener('input',calc);$(id).addEventListener('change',calc);
+function money(n){return (n<0?"−$":"$")+Math.abs(n).toFixed(2);}
+var catEls=[],tierEls=[],stepEls=[],cmpEls=[];
+CATS.forEach(function(c,i){
+ var b=document.createElement("button");b.type="button";b.className="chip";
+ b.innerHTML=c.name+" <small>"+c.rates[0].toFixed(2)+"% std</small>";
+ b.addEventListener("click",function(){cat=i;calc(true);});
+ $("cats").appendChild(b);catEls.push(b);
+ var row=document.createElement("div");row.className="cmp";
+ row.innerHTML='<span class="nm">'+c.name+'</span><span class="bar"><i></i></span><span class="rt"></span>';
+ $("compare").appendChild(row);cmpEls.push(row);
+ var tr=document.createElement("tr");
+ tr.innerHTML="<td>"+c.name+"</td>"+c.rates.map(function(r){return "<td>"+r.toFixed(2)+"%</td>";}).join("");
+ document.querySelector("#ratetable tbody").appendChild(tr);
 });
-$('sales4w').addEventListener('input',tierFromSales);
-document.addEventListener('click',function(e){
-  var a=e.target.closest?e.target.closest('a'):null;
-  if(a&&a.hostname&&a.hostname!==location.hostname){
-    try{if(typeof gtag==='function'){gtag('event','outbound_click',{link_url:a.href});}}catch(err){}
-  }
+TIER_NAMES.forEach(function(n,i){
+ var b=document.createElement("button");b.type="button";b.className="chip";
+ b.innerHTML=n+" <small>"+TIER_RANGE[i]+"</small>";
+ b.addEventListener("click",function(){tier=i;calc(true);});
+ $("tiers").appendChild(b);tierEls.push(b);
+ var s=document.createElement("button");s.type="button";s.className="step";
+ s.innerHTML="<span></span><em>"+n+"</em>";
+ s.addEventListener("click",function(){tier=i;calc(true);});
+ $("stairs").appendChild(s);stepEls.push(s);
 });
-calc();
+function calc(fire){
+ var c=CATS[cat],rate=c.rates[tier]/100;
+ var price=num("price"),ship=num("shipping"),tax=num("tax");
+ var commission=price*rate;
+ var processing=(price+ship+tax)>0?(price+ship+tax)*0.029+0.30:0;
+ var fees=commission+processing,keep=price-fees,payout=price+ship-fees;
+ catEls.forEach(function(el,i){el.setAttribute("aria-pressed",i===cat?"true":"false");el.querySelector("small").textContent=c.rates[tier]!==undefined?CATS[i].rates[tier].toFixed(2)+"% now":"";});
+ tierEls.forEach(function(el,i){el.setAttribute("aria-pressed",i===tier?"true":"false");});
+ stepEls.forEach(function(el,i){
+   el.className="step"+(i===tier?" sel":"");
+   el.style.height=(46+c.rates[i]/8*104)+"px";
+   el.querySelector("span").textContent=c.rates[i].toFixed(2)+"%";
+ });
+ cmpEls.forEach(function(row,i){
+   row.className="cmp"+(i===cat?" sel":"");
+   row.querySelector(".bar i").style.width=(CATS[i].rates[tier]/8*100)+"%";
+   row.querySelector(".rt").textContent=CATS[i].rates[tier].toFixed(2)+"%";
+ });
+ document.querySelectorAll("#ratetable tbody tr").forEach(function(tr,i){
+   tr.className=i===cat?"selrow":"";
+   tr.querySelectorAll("td").forEach(function(td,j){td.className=(i===cat&&j===tier+1)?"selcell":"";});
+ });
+ $("stairs-title").textContent="Seven tiers, one staircase — "+c.name;
+ $("stairs-cap").textContent=c.name+" commission falls from "+c.rates[0].toFixed(2)+"% at Standard to "+c.rates[6].toFixed(2)+"% at Tier 6. The pink step is yours — tap any step to preview.";
+ $("compare-title").textContent="Every category at "+TIER_NAMES[tier];
+ $("keep").textContent=money(keep);$("sticky-keep").textContent=money(keep);
+ $("keep-sub").textContent="Payout incl. buyer-paid shipping: "+money(payout)+", before your shipping label cost.";
+ $("commission-lbl").textContent="Commission "+c.rates[tier].toFixed(2)+"% of price";
+ $("commission").textContent=money(-commission);
+ $("processing").textContent=money(-processing);
+ $("totalFees").textContent=money(fees);
+ $("feeShare").textContent=price>0?(fees/price*100).toFixed(1)+"%":"—";
+ var target=parseFloat($("target").value);
+ if(!isNaN(target)&&target>0){
+   var need=Math.ceil(((target+0.029*(ship+tax)+0.30)/(1-rate-0.029))*100)/100;
+   $("reverseHint").textContent="To keep "+money(target)+" after fees in "+c.name+" at "+TIER_NAMES[tier]+", price the item at "+money(need)+" (with "+money(ship)+" buyer-paid shipping).";
+ } else {
+   $("reverseHint").textContent="Enter a target above and we will work out the sale price you need at this category and tier.";
+ }
+ if(fire&&window.gtag)gtag("event","calculate",{category:c.id,tier:tier,price:price,fees:Math.round(fees*100)/100});
+}
+["price","shipping","tax","target"].forEach(function(id){$(id).addEventListener("input",function(){calc(true);});});
+$("sales4w").addEventListener("input",function(){
+ var v=parseFloat($("sales4w").value);
+ if(isNaN(v)||v<0){$("tierHint").textContent="Total sales across all categories in a four-week period set your tier for the next period.";return;}
+ var t=0;TIER_MIN.forEach(function(m,i){if(v>=m)t=i;});
+ tier=t;
+ $("tierHint").textContent=money(v)+" in four-week sales unlocks "+TIER_NAMES[t]+" for the next period.";
+ calc(true);
+});
+var q=new URLSearchParams(location.search);
+["price","shipping","tax","target","sales4w"].forEach(function(id){if(q.get(id)!==null)$(id).value=q.get(id);});
+if(q.get("cat")){var i=CATS.findIndex(function(c){return c.id===q.get("cat");});if(i>=0)cat=i;}
+if(q.get("tier")!==null){var t=parseInt(q.get("tier"),10);if(t>=0&&t<7)tier=t;}
+function share(btn){
+ var p=new URLSearchParams({cat:CATS[cat].id,tier:tier,price:$("price").value,shipping:$("shipping").value,tax:$("tax").value});
+ var url=location.origin+location.pathname+"?"+p.toString();
+ history.replaceState(null,"",url);
+ function done(){var tx=btn.textContent;btn.textContent="Link copied ✓";setTimeout(function(){btn.textContent=tx;},1800);if(window.gtag)gtag("event","share_result");}
+ if(navigator.share){navigator.share({title:document.title,url:url}).then(done).catch(function(){});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(url).then(done);}
+}
+$("share").addEventListener("click",function(){share(this);});
+$("share2").addEventListener("click",function(){share(this);});
+document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a"):null;if(a&&a.hostname&&a.hostname!==location.hostname&&window.gtag)gtag("event","outbound_click",{link_url:a.href});});
+calc(false);
+})();
 </script>
-</body>
-</html>
+</body></html>
