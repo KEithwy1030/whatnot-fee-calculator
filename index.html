@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" as="image" href="/assets/live-auction.webp">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Whatnot Fee Calculator","url":"https://whatnot-fee-calculator-fawn.vercel.app/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculates Whatnot seller commission (US tiered rates by category) and payment processing fees, and shows the seller payout."}
 </script>
@@ -35,7 +36,7 @@ gtag('config', 'G-8NX2ETDVLX');
 background-image:radial-gradient(900px 420px at 85% -80px,rgba(255,46,136,.28),transparent 60%),radial-gradient(800px 400px at 0% 0%,rgba(34,230,238,.16),transparent 55%)}
 a{color:var(--cyan)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-header{padding:18px 0 0}
+header.wrap{padding-top:18px}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-family:Anton,sans-serif;letter-spacing:.06em;font-size:19px;color:var(--ink);text-decoration:none}
 .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink);animation:pulse 1.6s infinite}
@@ -44,12 +45,18 @@ header{padding:18px 0 0}
 nav{display:flex;gap:16px;font-size:14.5px;font-weight:700}
 nav a{color:var(--muted);text-decoration:none}
 main{padding:26px 0 120px}
-h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(38px,6.4vw,68px);line-height:1.02;letter-spacing:.01em;margin:8px 0 12px}
+html,body{overflow-x:clip}
+.backdrop{position:relative;width:100vw;left:50%;transform:translateX(-50%);isolation:isolate;padding:38px max(22px,calc(50vw - 568px)) 44px}
+.backdrop::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/assets/live-auction.webp) center 36%/cover no-repeat;filter:brightness(.72) saturate(1.2)}
+.backdrop::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(21,10,36,.42) 0,rgba(21,10,36,.72) 44%,rgba(21,10,36,.95) 100%)}
+.hero{max-width:800px}
+.hero .meta{color:#d8c9f5}
+h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(38px,5.2vw,62px);line-height:1.02;letter-spacing:.01em;margin:8px 0 12px}
 h1 .p{color:var(--pink)}h1 .c{color:var(--cyan)}
 .answer{font-size:18.5px;max-width:840px;margin:0}
 .answer b{color:var(--cyan)}
 .meta{color:var(--muted);font-size:13.5px;margin:10px 0 0}
-.stage{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.stage{background:linear-gradient(180deg,rgba(40,22,71,.9),rgba(31,16,56,.94));border:1px solid rgba(255,46,136,.32);border-radius:18px;margin-top:28px;overflow:hidden;box-shadow:0 22px 56px rgba(0,0,0,.6),0 0 34px rgba(34,230,238,.1);backdrop-filter:blur(5px)}
 .lane{padding:20px 26px;border-bottom:1px solid var(--line)}
 .lane:last-child{border-bottom:0}
 .lane h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:23px;margin:0}
@@ -110,11 +117,16 @@ footer .labs{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
 footer .labs a{border:1.5px solid var(--line);border-radius:99px;padding:5px 11px;text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:700}
 .sticky{display:none}
 @media(max-width:820px){
- h1{font-size:34px}.answer{font-size:15.5px}.ans-tail{display:none}.keep{font-size:52px}.lane{padding:16px 18px}.meta{font-size:12px}main{padding-top:14px}
+ header{padding-top:12px}
+ .backdrop{padding:22px 16px 26px}
+ .backdrop::before{background-position:64% 30%}
+ .stage{margin-top:18px}
+ h1{font-size:32px;margin:4px 0 8px}.answer{font-size:15px}.ans-tail{display:none}.keep{font-size:52px}.lane{padding:14px 16px}.meta{font-size:12px;margin-top:6px}main{padding-top:10px}
+ .chips{gap:7px;margin-top:10px}.chip{padding:8px 13px;font-size:14px}
+ .inputs{gap:10px;margin-top:10px}input{padding:10px 11px}
  .inputs{grid-template-columns:1fr 1fr}
  .keep-lane{grid-template-columns:1fr}.lines{min-width:0}
  .cmp{grid-template-columns:104px 1fr 62px;font-size:13.5px}
- .lane{padding:18px}
  nav a:not(:first-child){display:none}
  .sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;background:#0d0618;border:1.5px solid var(--pink);color:#fff;border-radius:15px;padding:10px 16px;align-items:center;justify-content:space-between;box-shadow:0 12px 32px rgba(0,0,0,.6)}
  .sticky small{display:block;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.1em}
@@ -129,9 +141,14 @@ footer .labs a{border:1.5px solid var(--line);border-radius:99px;padding:5px 11p
 <nav><a href="/">Calculator</a><a href="/whatnot-fees-on-50-sale">Fees on a $50 sale</a><a href="/privacy.html">Privacy</a></nav>
 </div></header>
 <main class="wrap">
+<div class="backdrop">
+<div class="hero">
+<div>
 <h1>Whatnot fee calculator: <span class="c">what you keep</span> when the <span class="p">hammer falls</span></h1>
 <p class="answer">Sell a <b>$50 Sports card</b> at the Standard tier with $4.99 buyer-paid shipping: commission is $4.00, payment processing $1.89, and <b>you keep $44.11</b> from the item price. <span class="ans-tail">Your category and four-week sales tier set the rate — run your own numbers before you go live.</span></p>
 <p class="meta">US rates from <a href="https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees" rel="noopener">Whatnot's official seller fees page</a> · tiered structure effective September 21, 2026 · last checked December 12, 2026</p>
+</div>
+</div>
 
 <div class="stage" aria-label="Fee calculator">
 <div class="lane">
@@ -182,6 +199,7 @@ footer .labs a{border:1.5px solid var(--line);border-radius:99px;padding:5px 11p
 
 <div class="lane">
 <button class="share" id="share" type="button">Copy a link to this exact result</button>
+</div>
 </div>
 </div>
 
