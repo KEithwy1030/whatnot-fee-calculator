@@ -1,9 +1,12 @@
-# DESIGN.md — Whatnot Fee Calculator
+# DESIGN.md — Whatnot Fee Calculator（2026-12-18 改版）
 
-气质词：直播拍卖台（live auction stage）。同批唯一：concrete 是深炭工业蓝图、etsy 是暖奶油市集、llms 是近黑终端；本站是黑黄价签 + 直播红点。
+气质：「直播竞拍舞台」。黑紫底、荧光粉=佣金/青=到手、SOLD 牌+直播红点、Anton 大字标题。
+防撞：与 tiktok 浅灰紫取景框、ebay 冷灰白账行、hyrox 沥青黑荧光柠檬全不同。
 
-- 色：近黑 #141414（hero 带、字）、信号黄 #FFD400（价签、主按钮、结果大数底）、直播红 #E03131（只作小圆点和警示）、纸白 #FFFDF5（页面底）。2–3 色纪律：黑、黄、红点缀。
-- 字：标题 Archivo 800（真实字体 HTML 排字标 WHATNOT FEE CALC），正文 Inter，数字 tabular-nums。
-- Logo：符号 = 黄色价签（tag）形状带黑孔，纯符号无文字，16px 可辨；字标在 HTML 里排。
-- 版式：顶部黑带 hero（标题+一句话+费率核对日期），计算器卡片上浮压住黑带下沿；左输入右结果（结果是黄底价签卡）；下方费率表、怎么算、FAQ。单列最大宽 1080px，移动端堆叠。
-- 语气：卖家算账口吻，直说到手多少；每个数字标来源和核对日期。
+## Token
+- --bg:#150a24 --panel:#1f1038 --pink:#ff2e88 --cyan:#22e6ee --muted:#b9a8d9
+- 字体：Anton 标题 / Barlow 正文，数字 tabular
+- 骨架：全宽 1180px 横向竞拍轨道（结果道→类目道→档位道→售价道→阶梯道→对比道）；手机吸底结果条
+- 视觉图（随输入动）：七档佣金阶梯（随类目变高低、选中粉阶可点）+ 类目对比条（随档位动）+ 官方表选中格高亮
+- 交互：类目/档位 chip 点选、四周销售额自动定档、反推目标到手价、结果可分享（URL 参数）
+- 文案 693 词；护标题/canonical(fawn)/GA4 G-8NX2ETDVLX/结构化（WebApplication+FAQPage）/七档费率表
