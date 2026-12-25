@@ -9,5 +9,7 @@ Base URL: https://whatnot-fee-calculator-fawn.vercel.app
 
 - [Whatnot fees on a $50 sale](https://whatnot-fee-calculator-fawn.vercel.app/whatnot-fees-on-50-sale.html): fees and payout by sale price ($5-$1,000) at the Standard tier, 8% most categories and 4% Coins, assuming $4.99 buyer-paid shipping
 
+- [Whatnot fees on a $100 sale](https://whatnot-fee-calculator-fawn.vercel.app/whatnot-fees-on-100-sale.html): what you keep on a $100 sale by category and four-week sales tier, assuming $4.99 buyer-paid shipping
+
 ## Reference
 - [Privacy](https://whatnot-fee-calculator-fawn.vercel.app/privacy.html): what the site collects
