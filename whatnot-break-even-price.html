@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whatnot Break-Even Price — Charge $56.62 to Keep $50 After Fees</title>
+<meta name="description" content="Work backwards from what you want to keep: at Whatnot's Standard 8% commission plus 2.9% + $0.30 processing on the buyer total, a sale must close at $56.62 (with $4.99 buyer-paid shipping) for you to keep $50. Coins sellers need $54.18.">
+<link rel="canonical" href="https://whatnot-fee-calculator-fawn.vercel.app/whatnot-break-even-price.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Whatnot Break-Even Price — What to Charge to Keep $50">
+<meta property="og:description" content="Standard tier, $4.99 buyer-paid shipping: charge $56.62 to keep $50 after Whatnot fees. Coins: $54.18. Tables by target, category and tier.">
+<meta property="og:url" content="https://whatnot-fee-calculator-fawn.vercel.app/whatnot-break-even-price.html">
+<meta property="og:image" content="https://whatnot-fee-calculator-fawn.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Whatnot Break-Even Price","url":"https://whatnot-fee-calculator-fawn.vercel.app/whatnot-break-even-price.html","description":"The sale price a Whatnot seller must charge to keep a target amount after tiered commission and 2.9% + $0.30 payment processing, by target, category and sales tier."}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8NX2ETDVLX"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-8NX2ETDVLX');
+</script>
+<style>
+:root{--bg:#150a24;--panel:#1f1038;--ink:#f6f1ff;--muted:#b9a8d9;--pink:#ff2e88;--cyan:#22e6ee;--line:#3d2566}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;line-height:1.55}
+a{color:var(--cyan)}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+header{padding:18px 0 0}.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:Anton,sans-serif;letter-spacing:.06em;font-size:19px;color:var(--ink);text-decoration:none}
+.brand .gavel{background:var(--pink);color:#fff;border-radius:7px;padding:3px 9px;font-size:15px;margin-right:8px}
+nav{display:flex;gap:16px;font-size:14.5px;font-weight:700}nav a{color:var(--muted);text-decoration:none}
+main{padding:26px 0 80px}
+h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(34px,6vw,58px);line-height:1.04;margin:8px 0 12px}
+h1 .p{color:var(--pink)}h1 .c{color:var(--cyan)}
+.answer{font-size:18.5px;max-width:840px}.answer b{color:var(--cyan)}
+.meta{color:var(--muted);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin:26px 0}
+.lines{font-variant-numeric:tabular-nums;font-size:17px}
+.lines div{display:flex;justify-content:space-between;gap:22px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.lines div:last-child{border-bottom:0}.lines .fee{color:var(--pink);font-weight:800}.lines .tot{font-weight:800}
+.keep{font-family:Anton,sans-serif;font-size:clamp(48px,8vw,72px);line-height:1;color:var(--cyan)}
+section{margin-top:40px}section h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:28px;margin:0 0 10px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14.5px;background:var(--panel)}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;font-weight:700}
+thead th{background:#0d0618;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+.cta{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:12px;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:26px 0 60px;color:var(--muted);font-size:13.5px}
+</style>
+</head>
+</head>
+<body>
+<header class="wrap"><div class="nav">
+<a class="brand" href="/"><span class="gavel">SOLD</span>WHATNOT FEE CALC</a>
+<nav><a href="/">Calculator</a><a href="/whatnot-fees-on-20-sale.html">Fees on a $20 sale</a><a href="/whatnot-fees-on-50-sale.html">Fees on a $50 sale</a><a href="/whatnot-fees-on-100-sale.html">Fees on a $100 sale</a><a href="/whatnot-coins-fees.html">Coins fees</a><a href="/privacy.html">Privacy</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Whatnot <span class="c">break-even price</span>: charge <span class="p">$56.62</span> to keep $50</h1>
+<p class="answer">Pricing forwards tells you what a sale nets; pricing backwards tells you what to charge. If you want to <b>keep $50 after Whatnot fees</b> at the Standard tier — 8% commission in most categories, plus <b>2.9% + $0.30 processing on the buyer total</b> — the sale has to close at <b>$56.62</b> when the buyer pays $4.99 shipping and there is no sales tax. Coins sellers, at 4% commission, need <b>$54.18</b>. Adding 8% to your target ($54.00) is not enough, because processing is charged on the higher price too, shipping included.</p>
+<p class="meta">US rates from <a href="https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees" rel="noopener">Whatnot's official seller fees page</a> · tiered structure effective September 21, 2026 · last checked December 12, 2026</p>
+
+<div class="card">
+<div class="keep">$56.62</div>
+<p class="meta">Sale price that keeps exactly $50.00 · Standard tier, 8% category · $4.99 buyer-paid shipping · no sales tax</p>
+<div class="lines">
+<div><span>Sale price</span><span>$56.62</span></div>
+<div><span>Commission (8% of item price)</span><span class="fee">−$4.53</span></div>
+<div><span>Payment processing (2.9% + $0.30 on $61.61)</span><span class="fee">−$2.09</span></div>
+<div class="tot"><span>You keep</span><span>$50.00</span></div>
+</div>
+<a class="cta" href="/?price=56.62&amp;shipping=4.99&amp;target=50">Check your own target in the calculator</a>
+</div>
+
+<section>
+<h2>Price to charge for each amount you want to keep (Standard tier)</h2>
+<p>Every row assumes $4.99 buyer-paid shipping and no sales tax. The gap between the price and what you keep is the fee load you have to price in: $6.62 on a $50 target in an 8% category, $4.18 in Coins. Because the fixed $0.30 and 2.9% of shipping do not scale down, small targets carry the heaviest load — keeping $10 needs a $11.72 sale, a 17.2% mark-up over target, while keeping $500 needs $561.67, a 12.3% mark-up.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>You want to keep</th><th>Charge (8% category)</th><th>Fee load</th><th>Charge (Coins 4%)</th><th>Fee load</th></tr></thead>
+<tbody>
+<tr><td>$10.00</td><td>$11.72</td><td>$1.72</td><td>$11.22</td><td>$1.22</td></tr>
+<tr><td>$25.00</td><td>$28.56</td><td>$3.56</td><td>$27.33</td><td>$2.33</td></tr>
+<tr><td>$50.00</td><td>$56.62</td><td>$6.62</td><td>$54.18</td><td>$4.18</td></tr>
+<tr><td>$100.00</td><td>$112.73</td><td>$12.73</td><td>$107.89</td><td>$7.89</td></tr>
+<tr><td>$250.00</td><td>$281.08</td><td>$31.08</td><td>$269.01</td><td>$19.01</td></tr>
+<tr><td>$500.00</td><td>$561.67</td><td>$61.67</td><td>$537.53</td><td>$37.53</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>Keeping $50 at every sales tier</h2>
+<p>Your four-week sales set your tier, and higher tiers lower commission — but the break-even price barely moves, because processing never changes. A Sports or TCG seller who climbs from Standard to Tier 6 ($500k+ in four weeks) only drops the price needed to keep $50 from $56.62 to $55.68. Fashion and Other fall further, to $54.48 at Tier 5–6, because their commission ladder is steeper. Set starting bids from the Standard row unless you are sure of next period's tier.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Tier (4-week sales)</th><th>Sports / TCG</th><th>Fashion</th><th>Coins</th></tr></thead>
+<tbody>
+<tr><td>Standard<br>$0–14,999</td><td>8.00% → $56.62</td><td>8.00% → $56.62</td><td>4.00% → $54.18</td></tr>
+<tr><td>Tier 1<br>$15k–34,999</td><td>7.75% → $56.46</td><td>7.00% → $55.99</td><td>3.90% → $54.13</td></tr>
+<tr><td>Tier 2<br>$35k–49,999</td><td>7.50% → $56.30</td><td>6.50% → $55.68</td><td>3.80% → $54.07</td></tr>
+<tr><td>Tier 3<br>$50k–99,999</td><td>7.25% → $56.14</td><td>5.50% → $55.07</td><td>3.70% → $54.01</td></tr>
+<tr><td>Tier 4<br>$100k–249,999</td><td>7.00% → $55.99</td><td>5.00% → $54.77</td><td>3.60% → $53.95</td></tr>
+<tr><td>Tier 5<br>$250k–499,999</td><td>6.75% → $55.83</td><td>4.50% → $54.48</td><td>3.55% → $53.92</td></tr>
+<tr><td>Tier 6<br>$500k+</td><td>6.50% → $55.68</td><td>4.50% → $54.48</td><td>3.50% → $53.89</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>Shipping and tax move the target too</h2>
+<p>Processing is 2.9% of everything the buyer pays, so buyer-paid shipping raises the price you need even though the shipping money passes through: keeping $50 in an 8% category needs $56.45 with free shipping, $56.62 with $4.99 shipping and $56.78 with $9.99 shipping. Sales tax works the same way — each $1 of tax adds about $0.03 to the price you must charge. If you offer free shipping and pay the label yourself, add your label cost to the amount you want to keep before reading the table. Run your exact numbers in <a href="/?price=56.62&amp;shipping=4.99&amp;target=50">reverse mode</a>.</p>
+<p>See also: <a href="/whatnot-fees-on-20-sale.html">Whatnot fees on a $20 sale</a>, <a href="/whatnot-fees-on-50-sale.html">Whatnot fees on a $50 sale</a>, <a href="/whatnot-fees-on-100-sale.html">Whatnot fees on a $100 sale</a> and <a href="/whatnot-coins-fees.html">Whatnot Coins fees</a>.</p>
+</section>
+</main>
+<footer><div class="wrap">
+<p>Rates checked December 12, 2026 against <a href="https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees" rel="noopener">Whatnot's official seller fees page</a>. Independent calculator, not affiliated with Whatnot. <a href="/privacy.html">Privacy</a> · Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></p>
+</div></footer>
+</body>
+</html>
