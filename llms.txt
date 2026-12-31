@@ -21,3 +21,4 @@ Base URL: https://whatnot-fee-calculator-fawn.vercel.app
 - [Privacy](https://whatnot-fee-calculator-fawn.vercel.app/privacy.html): what the site collects
 - [Whatnot Sports Card Fees](https://whatnot-fee-calculator-fawn.vercel.app/whatnot-sports-cards-fees.html): 8% Standard commission falling to 6.50% at Tier 6; $100 sale with $4.99 shipping keeps $88.66.
 - [Whatnot Fashion Fees](https://whatnot-fee-calculator-fawn.vercel.app/whatnot-fashion-fees.html): 8% Standard commission falling to 4.50% at Tier 5; $100 sale with $4.99 shipping keeps $88.66 at Standard, $92.16 at Tier 5.
+- [Whatnot TCG Fees](https://whatnot-fee-calculator-fawn.vercel.app/whatnot-tcg-fees.html): 8% Standard commission falling to 6.50% at Tier 6; $100 sale with $4.99 shipping keeps $88.66, a $1 start keeps $0.45.
